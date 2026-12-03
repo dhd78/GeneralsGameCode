@@ -1021,6 +1021,9 @@ protected:
 	Bool friend_moveVehicleToPos( const Coord3D *pos, CommandSourceType cmdSource );
 	void friend_moveFormationToPos( const Coord3D *pos, CommandSourceType cmdSource );
 	Bool friend_computeGroundPath( const Coord3D *pos, CommandSourceType cmdSource );
+	Bool friend_computeGroundPath( const Coord3D *pos, CommandSourceType cmdSource, Int pathDiameter );
+	Bool friend_moveBattleLineToPos( const Coord3D *pos, CommandSourceType cmdSource );
+	///< PROTOTYPE: move as a single-rank battle line instead of a column
 
 private:
 	// AIGroups must be created through TheAI->createGroup()
