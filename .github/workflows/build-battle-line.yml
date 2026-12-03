@@ -1,0 +1,35 @@
+name: Build Battle Line Prototype
+
+on:
+  # Push the test branch to trigger the build automatically.
+  push:
+    branches:
+      - battle-line-test
+  # Optional manual trigger (may require the workflow on the default branch).
+  workflow_dispatch:
+    inputs:
+      preset:
+        description: "Build preset (try win32 first, vc6-weekly as fallback)"
+        required: true
+        default: win32
+        type: choice
+        options:
+          - win32
+          - vc6-weekly
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    name: Build GeneralsMD battle-line prototype
+    uses: ./.github/workflows/reusable-build-toolchain.yml
+    with:
+      game: GeneralsMD
+      preset: ${{ inputs.preset || 'win32' }}
+      tools: true
+      extras: true
+      tests: false
+      benchmarks: false
+    secrets: inherit
